@@ -40,7 +40,8 @@ class FieldsRelationManagerTable
                 TextColumn::make('field_type')->label('Tipo')->badge()
                     ->formatStateUsing(fn (FieldType $state) => FieldType::options()[$state->value] ?? $state->value),
                 IconColumn::make('is_required')->label('Oblig.')->boolean(),
-                IconColumn::make('is_visible_to_participant')->label('Visible')->boolean(),
+                IconColumn::make('is_visible_to_participant')->label('Visible mentee')->boolean()
+                    ->tooltip(fn ($state) => $state ? 'Lo ven mentor y mentee' : 'Interno: solo mentor y administración'),
                 TextColumn::make('status')->label('Estado')->badge()
                     ->color(fn ($state) => $state === 'active' ? 'success' : 'gray'),
             ])

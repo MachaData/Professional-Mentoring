@@ -63,8 +63,10 @@
                     <label class="pm-label">
                         {{ $label }}
                         @if ($field->is_required) <span class="text-brand-600">*</span> @endif
-                        @if ($field->is_internal)
-                            <span class="ml-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">{{ __('interno') }}</span>
+                        @if ($field->isSharedWithParticipant())
+                            <span class="ml-1 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700" title="{{ __('El mentee podrá ver lo que registres aquí.') }}">{{ __('visible para el mentee') }}</span>
+                        @else
+                            <span class="ml-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500" title="{{ __('Solo tú y la administración ven este campo.') }}">{{ __('interno') }}</span>
                         @endif
                     </label>
 

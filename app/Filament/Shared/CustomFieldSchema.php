@@ -5,8 +5,8 @@ namespace App\Filament\Shared;
 use App\Enums\FieldType;
 use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
@@ -63,8 +63,8 @@ class CustomFieldSchema
                 ->columns(2)
                 ->schema([
                     Toggle::make('is_required')->label('Obligatorio'),
-                    Toggle::make('is_visible_to_participant')->label('Visible para participante'),
-                    Toggle::make('is_internal')->label('Interno (solo facilitador/admin)'),
+                    Toggle::make('is_visible_to_participant')->label('Visible para el mentee')
+                        ->helperText('Activado: lo ven mentor y mentee. Desactivado: interno (solo mentor y administración).'),
                     Select::make('status')->label('Estado')
                         ->options(['active' => 'Activo', 'inactive' => 'Inactivo'])
                         ->default('active')->required(),

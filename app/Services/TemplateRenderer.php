@@ -94,8 +94,11 @@ class TemplateRenderer
         }
 
         // Contains HTML tags → already rich content; otherwise treat as Markdown.
-        return $body !== strip_tags($body)
+        $html = $body !== strip_tags($body)
             ? $body
             : (string) Str::markdown($body);
+
+        // Give every embedded image a fresh, absolute, mail-friendly src.
+        return EmailImages::normalize($html);
     }
 }

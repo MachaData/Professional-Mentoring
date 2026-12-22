@@ -15,6 +15,12 @@ use Filament\Schemas\Schema;
 
 class EmailTemplateForm
 {
+    /**
+     * Formats every mail client renders. WebP, SVG and HEIC show as a blank box
+     * or broken image in Outlook and several webmail clients.
+     */
+    public const EMAIL_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/gif'];
+
     public static function configure(Schema $schema): Schema
     {
         $currentUser = auth()->user();
@@ -52,6 +58,7 @@ class EmailTemplateForm
                             ->options(['active' => 'Activa', 'inactive' => 'Inactiva'])->default('active')->required(),
                         FileUpload::make('header_image')->label('Imagen de cabecera / banner')
                             ->image()->imageEditor()
+                            ->acceptedFileTypes(self::EMAIL_IMAGE_TYPES)
                             ->disk('public')->directory('email-templates')->visibility('public')
                             ->maxSize(2048)
                             ->columnSpanFull()
@@ -99,7 +106,10 @@ class EmailTemplateForm
                 ['undo', 'redo'],
             ])
             ->fileAttachmentsDisk('public')
+            ->fileAttachmentsDirectory('email-templates')
             ->fileAttachmentsVisibility('public')
-            ->helperText('Da formato con la barra: negrita, listas, títulos, enlaces e imágenes. Inserta variables como {{user_name}} escribiéndolas en el texto.');
+            ->fileAttachmentsAcceptedFileTypes(self::EMAIL_IMAGE_TYPES)
+            ->fileAttachmentsMaxSize(2048)
+            ->helperText('Da formato con la barra: negrita, listas, títulos, enlaces e imágenes (JPG, PNG o GIF, máx. 2 MB). Inserta variables como {{user_name}} escribiéndolas en el texto.');
     }
 }

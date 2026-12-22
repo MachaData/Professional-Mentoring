@@ -31,6 +31,24 @@ class CustomField extends Model
         ];
     }
 
+    /**
+     * Visibility has a single source of truth: is_visible_to_participant.
+     * is_internal is kept in sync as its inverse, so a field can never be shown to
+     * the mentee while the mentor sees it labelled «interno» (or vice versa).
+     */
+    protected static function booted(): void
+    {
+        static::saving(function (CustomField $field): void {
+            $field->is_internal = ! $field->is_visible_to_participant;
+        });
+    }
+
+    /** Whether the mentee can see what the mentor records in this field. */
+    public function isSharedWithParticipant(): bool
+    {
+        return (bool) $this->is_visible_to_participant;
+    }
+
     public function program(): BelongsTo
     {
         return $this->belongsTo(Program::class);

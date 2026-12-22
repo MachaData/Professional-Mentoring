@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Mail\TemplatedMail;
 use Filament\Forms\Components\RichEditor\RichContentRenderer;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Storage;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 /**
@@ -64,7 +63,7 @@ class TestEmailSender
         }
 
         return is_string($value) && $value !== ''
-            ? Storage::disk('public')->url($value)
+            ? EmailImages::url($value)
             : null;
     }
 }

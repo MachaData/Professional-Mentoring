@@ -3,10 +3,10 @@
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToOrganization;
+use App\Services\EmailImages;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Storage;
 use Spatie\Translatable\HasTranslations;
 
 class EmailTemplate extends Model
@@ -35,7 +35,7 @@ class EmailTemplate extends Model
     public function headerImageUrl(): ?string
     {
         return $this->header_image
-            ? Storage::disk('public')->url($this->header_image)
+            ? EmailImages::url($this->header_image)
             : null;
     }
 

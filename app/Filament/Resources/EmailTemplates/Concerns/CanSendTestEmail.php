@@ -12,6 +12,7 @@ use Filament\Support\Icons\Heroicon;
 /**
  * Provides the "Enviar test" header action for the email template create/edit
  * pages, sending a sample-data render of the current (unsaved) form state.
+ * Uploaded images are stored before sending so their links don't expire.
  */
 trait CanSendTestEmail
 {
@@ -29,10 +30,13 @@ trait CanSendTestEmail
                     ->default('es')->required(),
             ])
             ->action(function (array $data): void {
+                // getState() (not the raw state) persists freshly uploaded images to
+                // the public disk first, so the test email links to permanent files
+                // instead of Livewire preview URLs that expire within minutes.
                 app(TestEmailSender::class)->send(
                     $data['email'],
                     $data['locale'],
-                    $this->form->getRawState(),
+                    $this->form->getState(),
                 );
 
                 Notification::make()

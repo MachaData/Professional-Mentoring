@@ -86,5 +86,8 @@
     "Recibimos una solicitud para restablecer la contraseña de tu cuenta.": "We received a request to reset your account password.",
     "Crear una nueva contraseña": "Create a new password",
     "El enlace vence en :minutes minutos.": "This link expires in :minutes minutes.",
-    "Si no solicitaste el cambio, ignora este correo: tu contraseña seguirá siendo la misma.": "If you did not request this change, ignore this email — your password stays the same."
+    "Si no solicitaste el cambio, ignora este correo: tu contraseña seguirá siendo la misma.": "If you did not request this change, ignore this email — your password stays the same.",
+    "visible para el mentee": "visible to mentee",
+    "El mentee podrá ver lo que registres aquí.": "Your mentee will be able to see what you record here.",
+    "Solo tú y la administración ven este campo.": "Only you and the administrators can see this field."
 }
